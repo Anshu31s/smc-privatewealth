@@ -1,0 +1,55 @@
+{
+  "tool": "Built-in image_gen",
+  "images": [
+    {
+      "title": "Portfolio Management Services",
+      "file": "/images/services/portfolio.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: Portfolio Management Services. A meticulous investment portfolio on a navy desk: elegant balanced gold asset blocks, a refined allocation diagram on paper, pen, soft city skyline beyond a window. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "Equity / Commodity / Currency Trading",
+      "file": "/images/services/trading.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: Equity / Commodity / Currency Trading. Professional trading desk with a wide screen of abstract blue and gold candlestick charts, small gold bullion and world currency motifs, premium financial market photography. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "Forex & Commodity Hedging",
+      "file": "/images/services/hedging.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: Forex & Commodity Hedging. A transparent architectural glass shield protecting a gold ingot and a silver industrial commodity cylinder, subtle global currency trading lines behind, sophisticated risk protection metaphor. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "NRI Services",
+      "file": "/images/services/nri.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: NRI Services. An elegant travel and investment still life, unmarked navy passport and gold pen by an airport window, aircraft in distance and a modern Indian skyline beyond, global Indian investor connection. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "FPI Services",
+      "file": "/images/services/fpi.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: FPI Services. Modern Indian financial district with glass skyscrapers at blue hour and elegant thin gold global network arcs converging above, international institutional capital entering India. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "Real Estate Advisory",
+      "file": "/images/services/real-estate.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: Real Estate Advisory. Beautiful contemporary premium residential and commercial architecture, precise glass facades, warm golden interior lights at blue hour, refined architectural photography. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "IPOs",
+      "file": "/images/services/ipos.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: IPOs. A polished brass stock exchange opening bell in foreground, subtle abstract market display and a modern corporate tower behind, new public market listing concept. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "AIF Cat 3 – GIFT City",
+      "file": "/images/services/aif.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: AIF Cat 3 – GIFT City. Futuristic Gujarat international finance district inspired glass towers, a sculptural diversified set of gold and navy investment forms in foreground, sophisticated alternative investments. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "Govt. & Corporate Bonds",
+      "file": "/images/services/bonds.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: Govt. & Corporate Bonds. Elegant government colonnade and modern corporate building in background, neatly arranged bond certificates with no readable text and gold coupons on a navy desk, stable fixed income. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    },
+    {
+      "title": "Unlisted Equities",
+      "file": "/images/services/unlisted.webp",
+      "prompt": "Create one premium editorial image for a wealth management website service card: Unlisted Equities. A small scale model of a promising modern company headquarters under a clear glass dome, warm gold light inside and larger skyline beyond, early private investment potential. Cohesive deep navy blue and champagne gold palette, restrained realistic materials, photographic lighting, no green accents. Portrait 3:4 composition. Main visual subject in upper half, bottom 45 percent fades naturally into dark navy negative space for overlaid website text. No lettering, logos, watermarks, labels or readable numbers. Not a screenshot or card mockup. High-end subtle visual, not cartoon."
+    }
+  ]
+}

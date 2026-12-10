@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.2.2, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 200 200" style="enable-background:new 0 0 200 200;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#B0CB1F;}
+	.st1{fill:none;stroke:#B0CB1F;stroke-width:6.5249;stroke-linecap:round;stroke-miterlimit:10;}
+	.st2{fill:none;stroke:#B0CB1F;stroke-width:7.8298;stroke-linecap:round;stroke-miterlimit:10;}
+	.st3{fill:none;stroke:#B0CB1F;stroke-width:5.8777;stroke-miterlimit:10;}
+	.st4{fill:none;stroke:#000000;stroke-width:5.8777;stroke-miterlimit:10;}
+	.st5{fill:#FFFFFF;stroke:#B0CB1F;stroke-width:5.8777;stroke-miterlimit:10;}
+	.st6{fill:none;stroke:#B0CB1F;stroke-width:5.9941;stroke-miterlimit:10;}
+	.st7{fill:none;stroke:#B0CB1F;stroke-width:5.9941;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
+	.st8{fill:none;stroke:#B0CB1F;stroke-width:5.9941;stroke-linecap:round;stroke-miterlimit:10;}
+	.st9{fill:none;stroke:#B0CB1F;stroke-width:5.9183;stroke-linecap:round;stroke-miterlimit:10;}
+	.st10{fill:none;stroke:#B0CB1F;stroke-width:5.9183;stroke-miterlimit:10;}
+	.st11{fill:none;stroke:#B0CB1F;stroke-width:5.4528;stroke-linecap:round;stroke-miterlimit:10;}
+	.st12{fill:none;stroke:#B0CB1F;stroke-width:5.4528;stroke-miterlimit:10;}
+</style>
+<g>
+	<path class="st0" d="M196.7,182.9H3.3c-1.8,0-3.3-1.5-3.3-3.3v0c0-1.8,1.5-3.3,3.3-3.3h193.4c1.8,0,3.3,1.5,3.3,3.3v0
+		C200,181.4,198.5,182.9,196.7,182.9z"/>
+	<rect x="13.3" y="136.1" class="st6" width="28.9" height="42"/>
+	<rect x="109" y="136.1" class="st6" width="28.9" height="42"/>
+	<rect x="61.1" y="112.7" class="st6" width="28.9" height="65.5"/>
+	<rect x="156.8" y="88.6" class="st6" width="28.9" height="89.6"/>
+	<line class="st6" x1="84.2" y1="81.5" x2="115.8" y2="103.3"/>
+	<line class="st6" x1="35.7" y1="107.7" x2="68.5" y2="81.5"/>
+	<polyline class="st7" points="128.5,99.4 177.5,20.1 156.8,24.6 	"/>
+	<line class="st8" x1="177.5" y1="20.1" x2="183" y2="39.5"/>
+	<circle class="st6" cx="27.7" cy="112.7" r="9.4"/>
+	<circle class="st6" cx="76.3" cy="76.4" r="9.4"/>
+	<circle class="st6" cx="123.4" cy="108.8" r="9.4"/>
+</g>
+</svg>
