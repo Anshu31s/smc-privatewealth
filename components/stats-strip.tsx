@@ -53,14 +53,14 @@ export function StatsStrip() {
 
   return (
     <section ref={ref} aria-label="SMC in numbers" className="border-b border-slate-100 bg-white text-[#082b4c]">
-      <div className="mx-auto max-w-[1440px] px-6 py-3 sm:px-10 sm:py-10 lg:px-16">
-        <dl className="grid grid-cols-1 sm:grid-cols-2 sm:gap-y-8 lg:grid-cols-4 lg:gap-6">
+      <div className="mx-auto max-w-[1440px] px-6 py-6 sm:px-10 sm:py-10 lg:px-16">
+        <dl className="grid grid-cols-2 gap-3 sm:gap-y-8 lg:grid-cols-4 lg:gap-6">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex items-center gap-3.5 border-b border-slate-100 px-1 py-4 last:border-b-0 sm:flex-col sm:gap-0 sm:border-b-0 sm:px-2 sm:py-0 sm:text-center">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f4ecd8] text-[#8a6b28] sm:mx-auto sm:size-10 [&>svg]:size-[18px] [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:stroke-[1.5] sm:[&>svg]:size-5">{stat.icon}</span>
-              <div className="flex min-w-0 flex-1 items-center justify-between gap-3 sm:mt-0 sm:flex-col sm:gap-0">
-                <dt className="min-w-0 flex-1 text-[11px] font-medium uppercase leading-[1.5] tracking-[0.08em] text-[#64748b] sm:order-2 sm:mt-1.5">{stat.label}</dt>
-                <dd className="shrink-0 text-[22px] font-semibold tabular-nums leading-none tracking-tight text-[#082b4c] sm:order-1 sm:text-[28px] lg:text-[32px]"><CountUp value={stat.value} format={stat.format} start={visible} /></dd>
+            <div key={stat.label} className="flex flex-col items-center gap-1.5 rounded-2xl bg-[#faf6ec] px-3 py-5 text-center ring-1 ring-[#f0e6d2] sm:gap-0 sm:rounded-none sm:bg-transparent sm:px-2 sm:py-0 sm:ring-0">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#8a6b28] shadow-sm sm:mx-auto sm:size-10 sm:bg-[#f4ecd8] sm:shadow-none [&>svg]:size-5 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:stroke-[1.5]">{stat.icon}</span>
+              <div className="flex min-w-0 flex-col items-center">
+                <dd className="order-1 text-[22px] font-semibold tabular-nums leading-none tracking-tight text-[#082b4c] sm:text-[28px] lg:text-[32px]"><CountUp value={stat.value} format={stat.format} start={visible} /></dd>
+                <dt className="order-2 mt-1.5 text-[10px] font-medium uppercase leading-[1.5] tracking-[0.08em] text-[#64748b] sm:mt-1.5 sm:text-[11px]">{stat.label}</dt>
               </div>
             </div>
           ))}

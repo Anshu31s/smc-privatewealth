@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
@@ -84,6 +85,27 @@ export default function ContactUsPage() {
         intro="Reach our team for investments, partnerships or support — we respond within one business day."
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       >
+        <div className="relative mb-8 overflow-hidden rounded-3xl">
+          <span className="relative block aspect-[16/9] w-full sm:aspect-[21/8]">
+            <Image
+              src="/images/home-slider2.jpg"
+              alt="An SMC advisor at work"
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover"
+            />
+          </span>
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#082b4c]/70 via-[#082b4c]/10 to-transparent" />
+          <span className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-8">
+            <span className="block text-lg font-bold tracking-tight text-white sm:text-2xl">
+              Talk to our team of experts.
+            </span>
+            <span className="mt-1 block text-[13px] font-medium text-white/75">
+              Call, email or drop in — we respond within one business day.
+            </span>
+          </span>
+        </div>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-4">
             <div className="rounded-2xl bg-[#082b4c] p-6 text-white sm:p-7">

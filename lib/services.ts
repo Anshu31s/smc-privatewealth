@@ -521,3 +521,52 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
 export function getServiceDetail(slug: string) {
   return SERVICE_DETAILS.find((s) => s.slug === slug);
 }
+
+export type ServiceIndexEntry = {
+  title: string;
+  category: string;
+  brief: string;
+  href: string;
+  external?: boolean;
+};
+
+export const SERVICE_GROUPS: { title: string; entries: ServiceIndexEntry[] }[] = [
+  {
+    title: "In House Investment Solutions",
+    entries: [
+      { title: "Portfolio Management Services", category: "Wealth Creation", brief: "Sophisticated PMS strategies tailored to your risk profile.", href: "https://smcpms.com/", external: true },
+      { title: "Equity / Commodity / Currency Trading", category: "Broking", brief: "Advanced broking across equity, derivatives, currency and commodity.", href: "/services/equity-commodity-trading" },
+      { title: "Forex & Commodity Hedging", category: "Risk Management", brief: "Value-for-money hedging for clients with FX exposure.", href: "/services/forex-and-commodity-hedging" },
+      { title: "NRI Services", category: "Global Indians", brief: "Repatriable & non-repatriable investing for NRIs and OCIs.", href: "/services/nri-services" },
+      { title: "FPI Services", category: "Global Institutions", brief: "GIFT City IFSC access for foreign investors in India.", href: "/services/fpi-services" },
+      { title: "Real Estate Advisory", category: "Real Assets", brief: "Professionally managed real-estate advisory and mortgage guidance.", href: "https://www.smcrealty.com/", external: true },
+      { title: "IPO Opportunities in Equity and Debt", category: "Primary Markets", brief: "Public-issue distribution through our nationwide branch network.", href: "/services/ipos" },
+      { title: "AIF Cat III – GIFT City", category: "Alternatives", brief: "Low-volatility capital appreciation via a GIFT City AIF.", href: "https://smcifscaif.com/", external: true },
+      { title: "Govt. & Corporate Bonds and Debt Papers", category: "Fixed Income", brief: "Stable income via government securities and corporate debt.", href: "/services/govt-corporate-bonds-debt-papers" },
+      { title: "Unlisted Equities", category: "Pre-IPO", brief: "Early access to unlisted shares before they list.", href: "/services/unlisted-equities" },
+    ],
+  },
+  {
+    title: "Diversified Investment Solutions (Third-Party Offerings)",
+    entries: [
+      { title: "Mutual Funds", category: "Funds", brief: "Goal-based fund portfolios with SIP tracking and reviews.", href: "/services/mutual-funds" },
+      { title: "Alternative Investment Funds", category: "Alternatives", brief: "Category I / II / III AIFs matched to your risk profile.", href: "/services/alternative-investment-funds" },
+      { title: "Structured Products", category: "Custom Payoffs", brief: "Custom risk-return payoffs via market-linked debentures.", href: "/services/structured-products" },
+      { title: "Risk Management Services (Insurance)", category: "Insurance", brief: "Direct insurance broking for life and general cover.", href: "https://www.smcinsurance.com/", external: true },
+      { title: "Fixed Income (NCDs / Bonds)", category: "Fixed Income", brief: "Company FDs, capital-gain bonds and listed NCDs.", href: "/services/fixed-income" },
+      { title: "NPS — National Pension System", category: "Retirement", brief: "Retirement saving with extra tax benefits.", href: "/services/nps" },
+      { title: "Peer to Peer Lending", category: "Alternatives", brief: "RBI-regulated P2P lending for monthly income.", href: "/services/peer-to-peer-lending" },
+    ],
+  },
+  {
+    title: "Specialized Services",
+    entries: [
+      { title: "Estate & Succession Planning", category: "Legacy", brief: "Wills, trusts and smooth wealth transfer.", href: "/services/estate-succession-planning" },
+      { title: "Credit Solutions & Financing Services", category: "Credit", brief: "End-to-end assistance across the loan process.", href: "https://www.indiakeloan.com/", external: true },
+      { title: "Unclaimed Investments", category: "Recovery", brief: "Recovery of lost shares, dividends, PF and insurance.", href: "/services/unclaimed-investments" },
+      { title: "Debt Syndication", category: "Corporate", brief: "Fund raising through debt routes.", href: "https://smccapitals.com/", external: true },
+      { title: "Investment Banking Services", category: "Corporate", brief: "Public issues, restructuring and capital advisory.", href: "https://smccapitals.com/", external: true },
+      { title: "M&A / PE Advisory", category: "Corporate", brief: "M&A and private-equity deal support.", href: "https://smccapitals.com/", external: true },
+    ],
+  },
+];

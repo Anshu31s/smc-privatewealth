@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { AboutShell } from "@/components/about-shell";
+import { LeadershipTeam } from "@/components/leadership-team";
 
 export const metadata = {
   title: "Leadership — SMC Private Wealth",
@@ -11,27 +11,43 @@ export const metadata = {
 const TEAM = [
   {
     name: "Dr. D.K Aggarwal",
+    shortRole: "CMD, SMC Capitals",
     role: "CMD — SMC Capitals Ltd. and SMC Investments & Advisors Ltd.; Chairman & Director — SMC Real Estate Advisors Pvt. Ltd. and SMC Comtrade Ltd.",
     image: "/images/about/leadership/dk-aggarwal.jpg",
-    bio: "Associated with SMC since its inception as a promoter, Dr. Aggarwal has led SMC into a multi-dimensional company. A fellow member of ICAI and National President of PHDCCI, he brings 28+ years across equity, derivatives, commodity, debt, forex, real estate, fund management and risk management. He has received The Distinguished Entrepreneurship Award (PHDCCI) and the SME Leader 2018 Award (ICAI).",
+    bio: [
+      "Associated with SMC since its inception as a promoter, Dr. Aggarwal has led SMC into a multi-dimensional company. A fellow member of ICAI and National President of PHDCCI, he brings 28+ years across equity, derivatives, commodity, debt, forex, real estate, fund management and risk management.",
+      "He has received The Distinguished Entrepreneurship Award (PHDCCI) and the SME Leader 2018 Award (ICAI). His views are sought after by print and TV media, and he serves on the board advisory committees of MCX, MSEI and NCDEX.",
+    ],
   },
   {
     name: "Mr. Ayush Aggarwal",
+    shortRole: "Director & CIO",
     role: "Director — SMC Group; CIO — SMC Private Wealth",
     image: "/images/about/leadership/ayush-aggarwal.jpg",
-    bio: "A young, dynamic leader heading portfolio management at SMC Private Wealth. An MBA from SP Jain Institute of Management and Research, Mumbai, he is known for identifying high-growth, fundamentally strong companies. Under his leadership, SMC's SEBI-registered PMS Growth scheme returned a CAGR of over 30% for three years (as on 31st March 2023).",
+    bio: [
+      "A young, dynamic leader heading portfolio management at SMC Private Wealth. An MBA from SP Jain Institute of Management and Research, Mumbai, he is known for identifying high-growth, fundamentally strong companies.",
+      "Under his leadership, SMC's SEBI-registered PMS Growth scheme returned a CAGR of over 30% for three years (as on 31st March 2023).",
+    ],
   },
   {
     name: "Ms. Anshika Aggarwal",
+    shortRole: "Whole Time Director",
     role: "Whole Time Director — SMC Investments and Advisors Ltd.",
     image: "/images/about/leadership/anshika-aggarwal.jpg",
-    bio: "Driving SMC's loan distribution business IndiakaLoan.com, positioning SMC in real estate advisory and overseeing treasury. A qualified Chartered Accountant (Delhi University), formerly with Ernst & Young in business tax and regulatory consultancy, and a member of the Young Business Leaders Forum – PHDCCI.",
+    bio: [
+      "Driving SMC's loan distribution business IndiakaLoan.com, positioning SMC in real estate advisory and overseeing treasury.",
+      "A qualified Chartered Accountant (Delhi University), formerly with Ernst & Young in business tax and regulatory consultancy, and a member of the Young Business Leaders Forum – PHDCCI.",
+    ],
   },
   {
     name: "Mr. S.S Bansal",
+    shortRole: "CFO",
     role: "CFO — SMC Investments and Advisors",
     image: "/images/about/leadership/ss-bansal.jpg",
-    bio: "A law graduate and fellow member of ICAI with 20+ years across securities-market regulation, financial management, corporate governance, corporate law and tax planning. He advises high net-worth clients on investment ideas, portfolio management and tax planning.",
+    bio: [
+      "A law graduate and fellow member of ICAI with 20+ years across securities-market regulation, financial management, corporate governance, corporate law and tax planning.",
+      "He advises high net-worth clients on investment ideas, portfolio management and tax planning.",
+    ],
   },
 ];
 
@@ -79,31 +95,8 @@ export default function LeadershipPage() {
           Our team has a judicious mix of experience and youth who work tirelessly to help
           the company grow from strength to strength.
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {TEAM.map((member) => (
-            <article key={member.name} className="overflow-hidden rounded-2xl bg-[#f5f5f4]">
-              <div className="flex gap-5 p-6">
-                <span className="relative block size-24 shrink-0 overflow-hidden rounded-xl bg-white sm:size-28">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="112px"
-                    className="object-cover"
-                  />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold tracking-tight text-slate-900">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-xs font-medium uppercase leading-5 tracking-[0.06em] text-slate-500">
-                    {member.role}
-                  </p>
-                </div>
-              </div>
-              <p className="px-6 pb-6 text-sm leading-6 text-slate-600">{member.bio}</p>
-            </article>
-          ))}
+        <div className="mt-6">
+          <LeadershipTeam team={TEAM} />
         </div>
       </AboutShell>
       <SiteFooter />

@@ -39,9 +39,9 @@ const services: { title: string; items: ServiceLink[] }[] = [
 ];
 
 const navItems: { label: string; href: string; menu?: string[]; menuBase?: string; megaMenu?: boolean }[] = [
-  { label: 'HOME', href: '#home' },
+  { label: 'HOME', href: '/' },
   { label: 'ABOUT US', href: '/about-us', menu: ['Core Values', 'Leadership', 'History', 'Giving Back', 'Awards'], menuBase: '/about-us' },
-  { label: 'SERVICES', href: '#services', megaMenu: true },
+  { label: 'SERVICES', href: '/services' },
   { label: 'WHY US', href: '/why-us' },
   { label: 'PARTNER US', href: '/partner-us' },
   { label: 'MEDIA', href: '/media' },

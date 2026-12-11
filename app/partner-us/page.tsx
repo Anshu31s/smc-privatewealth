@@ -113,7 +113,46 @@ export default function PartnerUsPage() {
         intro="A promising growth opportunity — partner with one of India's most awarded financial services brands."
         crumbs={[{ label: "Home", href: "/" }, { label: "Partner Us" }]}
       >
-        <div className="grid gap-4 lg:grid-cols-3">
+        <section className="relative overflow-hidden rounded-3xl bg-[#082b4c] p-8 text-white sm:p-10 lg:p-12">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-[#8a6b28]/30 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 size-80 bg-white/[0.06] blur-3xl rounded-full" />
+          <div className="relative">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#e8c96a]">
+              A promising growth opportunity
+            </p>
+            <h2 className="mt-3 max-w-xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+              Grow your business on a brand India already trusts.
+            </h2>
+            <dl className="mt-7 grid max-w-lg grid-cols-3 gap-4">
+              {[
+                { value: "33+", label: "Years of trust" },
+                { value: "440+", label: "Cities covered" },
+                { value: "2,400+", label: "Partner network" },
+              ].map((s) => (
+                <div key={s.label} className="rounded-2xl border border-white/15 bg-white/[0.07] px-3 py-4 text-center backdrop-blur-sm">
+                  <dd className="text-2xl font-bold tabular-nums tracking-tight text-white sm:text-3xl">{s.value}</dd>
+                  <dt className="mt-1 text-[10px] font-semibold uppercase leading-4 tracking-[0.1em] text-white/60">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center justify-center rounded-full bg-[#e8c96a] px-6 py-2.5 text-sm font-bold text-[#082b4c] transition hover:bg-[#f3d68a]"
+              >
+                Drop an enquiry
+              </Link>
+              <a
+                href="tel:+911140815200"
+                className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10"
+              >
+                +91-11-40815200
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
           <section className="rounded-2xl bg-[#082b4c] p-6 text-white sm:p-7">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#e8c96a]">
               Why SMC?
@@ -128,26 +167,29 @@ export default function PartnerUsPage() {
             </ul>
           </section>
 
-          <section className="rounded-2xl bg-[#f5f5f4] p-6 sm:p-7">
+          <section className="rounded-2xl bg-[#f5f5f4] p-6 sm:p-7 lg:col-span-1">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
               Become a Sub-Broker in 5 steps
             </h2>
-            <ol className="mt-4 space-y-3">
+            <ol className="relative mt-5 space-y-0">
               {STEPS.map((s, i) => (
-                <li key={s} className="flex items-center gap-3">
+                <li key={s} className="relative flex gap-4 pb-6 last:pb-0">
+                  {i < STEPS.length - 1 ? (
+                    <span aria-hidden="true" className="absolute left-[15px] top-8 h-[calc(100%-2rem)] w-px bg-slate-300" />
+                  ) : null}
                   <span
                     aria-hidden="true"
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-[13px] font-bold text-[#082b4c] ring-1 ring-slate-200"
+                    className="z-10 grid size-8 shrink-0 place-items-center rounded-full bg-[#082b4c] text-[13px] font-bold text-white ring-4 ring-[#f5f5f4]"
                   >
                     {i + 1}
                   </span>
-                  <span className="text-sm font-medium leading-6 text-slate-700">{s}</span>
+                  <span className="pt-1 text-sm font-medium leading-6 text-slate-700">{s}</span>
                 </li>
               ))}
             </ol>
             <Link
               href="/contact-us"
-              className="mt-6 inline-flex items-center justify-center rounded-full bg-[#8a6b28] px-6 py-2 text-[13px] font-semibold text-white transition hover:bg-[#6f5620]"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#8a6b28] px-6 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#6f5620]"
             >
               Drop an enquiry
             </Link>
@@ -175,11 +217,16 @@ export default function PartnerUsPage() {
           Benefits of being an SMC Sub-Broker
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BENEFITS.map((b) => (
-            <article key={b.title} className="rounded-2xl bg-[#f5f5f4] p-6">
-              <span className="grid size-11 place-items-center rounded-full bg-[#faf3e3] text-[#8a6b28]">
-                <b.icon aria-hidden className="size-5" strokeWidth={1.6} />
-              </span>
+          {BENEFITS.map((b, i) => (
+            <article key={b.title} className="group rounded-2xl border border-slate-200/70 bg-white p-6 shadow-[0_2px_12px_-6px_rgba(8,43,76,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-16px_rgba(8,43,76,0.25)]">
+              <div className="flex items-center justify-between">
+                <span className="grid size-11 place-items-center rounded-full bg-[#082b4c] text-[#e8c96a] transition group-hover:bg-[#8a6b28] group-hover:text-white">
+                  <b.icon aria-hidden className="size-5" strokeWidth={1.6} />
+                </span>
+                <span aria-hidden="true" className="text-[11px] font-bold tabular-nums text-slate-200 transition group-hover:text-[#e8c96a]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
               <h3 className="mt-4 text-[15px] font-bold leading-6 text-slate-900">{b.title}</h3>
               <p className="mt-1.5 text-[13px] leading-6 text-slate-600">{b.text}</p>
             </article>
@@ -201,6 +248,24 @@ export default function PartnerUsPage() {
             </details>
           ))}
         </div>
+
+        <section className="relative mt-12 overflow-hidden rounded-3xl bg-[#082b4c] p-8 text-center text-white sm:p-12">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 size-72 rounded-full bg-[#8a6b28]/30 blur-3xl" />
+          <div className="relative">
+            <h2 className="mx-auto max-w-xl text-2xl font-bold tracking-tight sm:text-3xl">
+              Ready to grow with SMC?
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/70">
+              Drop an enquiry and our help desk will call you back with the next steps.
+            </p>
+            <Link
+              href="/contact-us"
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-[#e8c96a] px-8 py-3 text-sm font-bold text-[#082b4c] transition hover:bg-[#f3d68a]"
+            >
+              Become a Partner
+            </Link>
+          </div>
+        </section>
       </AboutShell>
       <SiteFooter />
     </div>
