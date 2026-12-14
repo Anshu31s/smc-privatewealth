@@ -31,7 +31,7 @@ export default function ServicesPage() {
             <a className={styles.explore} href="#wealth-map"><ArrowDown size={16} aria-hidden="true" /> Explore our services</a>
           </div>
           <div className={styles.heroVisual}>
-            <Image src="/images/services/wealth-horizon-v2.webp" alt="Sunlit stone terrace opening onto a peaceful coastal city horizon" fill sizes="(max-width: 800px) 100vw, 52vw" preload className={styles.heroImage} />
+            <Image src="/images/services/wealth-advisory-meeting.webp" alt="Wealth advisor discussing an investment portfolio with a couple" fill sizes="(max-width: 760px) 100vw, 50vw" preload className={styles.heroImage} />
 
           </div>
         </section>

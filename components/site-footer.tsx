@@ -173,9 +173,9 @@ export function SiteFooter() {
           copyright="SMC Private Wealth. All rights reserved."
           year={2026}
           legalLinks={[
-            { label: "Privacy Policy", href: "#privacy" },
-            { label: "Terms of Use", href: "#terms" },
-            { label: "Disclosures", href: "#disclosures" },
+            { label: "Privacy Policy", href: "/privacy-policy" },
+            { label: "Disclosure Document", href: "/disclosure-document" },
+            { label: "Careers", href: "/careers" },
           ]}
         />
         <div className="grid gap-6 border-t border-border py-6 text-xs leading-5 text-muted-foreground md:grid-cols-2">

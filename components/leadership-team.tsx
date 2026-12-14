@@ -40,10 +40,8 @@ export function LeadershipTeam({ team }: { team: Leader[] }) {
               <div>
                 <span
                   className={cn(
-                    "block relative aspect-[4/5] w-full overflow-hidden rounded-2xl transition",
-                    selected
-                      ? "ring-2 ring-[#8a6b28] ring-offset-2"
-                      : "ring-1 ring-slate-200",
+                    "block relative aspect-[4/5] w-full overflow-hidden rounded-2xl ring-2 transition",
+                    selected ? "ring-[#8a6b28]" : "ring-slate-200",
                   )}
                 >
                   <Image
