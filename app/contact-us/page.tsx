@@ -186,6 +186,19 @@ export default function ContactUsPage() {
         <section id="offices" className={styles.offices} aria-labelledby="offices-title">
           <div className={styles.container}>
             <div className={styles.officeHeading}><div><p className={styles.eyebrow}>OUR LOCATIONS</p><h2 id="offices-title">Find an office near you</h2></div><p>Call our team to arrange a visit.</p></div>
+            <div className={styles.mapPanel}>
+              <div className={styles.mapHeader}>
+                <div><h3>Corporate office · New Delhi</h3><p>11/5B, Pusa Road, New Delhi 110005</p></div>
+                <a href="https://www.google.com/maps/search/?api=1&query=11%2F5B+Pusa+Road+New+Delhi+110005" target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+              </div>
+              <iframe
+                title="SMC Private Wealth corporate office on Pusa Road, New Delhi"
+                src="https://www.google.com/maps?q=11%2F5B%20Pusa%20Road%2C%20New%20Delhi%20110005&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
             <div className={styles.officeGrid}>{OFFICES.map((office, index) => <article key={office.title} className={styles.office}>
               <div className={styles.officeTop}><span>{index < 2 ? "Delhi" : office.title.split(" — ")[1]}</span><MapPin size={20} strokeWidth={1.5} aria-hidden="true" /></div>
               <h3>{office.title.split(" — ")[0]}</h3>
