@@ -50,6 +50,8 @@ export function LeadershipTeam({ team }: { team: Leader[] }) {
                     src={m.image}
                     alt={m.name}
                     fill
+                    unoptimized
+                    draggable={false}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                   />
@@ -76,6 +78,8 @@ export function LeadershipTeam({ team }: { team: Leader[] }) {
               src={member.image}
               alt={member.name}
               fill
+              unoptimized
+              draggable={false}
               sizes="(max-width: 768px) 100vw, 300px"
               className="object-cover object-top"
             />
