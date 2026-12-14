@@ -106,6 +106,27 @@ export default function ContactUsPage() {
             </span>
           </span>
         </div>
+        <div className="overflow-hidden rounded-3xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#f5f5f4] px-5 py-3 sm:px-6">
+            <p className="text-sm font-bold text-slate-900">Find us here</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=11%2F5B+Pusa+Road+Karol+Bagh+New+Delhi+110005"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[13px] font-semibold text-[#8a6b28] hover:underline"
+            >
+              Open in Google Maps
+            </a>
+          </div>
+          <iframe
+            title="SMC Private Wealth — Corporate Office, Pusa Road, New Delhi"
+            src="https://www.google.com/maps?q=11%2F5B%20Pusa%20Road%2C%20Karol%20Bagh%2C%20New%20Delhi%20110005&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[300px] w-full border-0 sm:h-[380px]"
+            allowFullScreen
+          />
+        </div>
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-4">
             <div className="rounded-2xl bg-[#082b4c] p-6 text-white sm:p-7">
