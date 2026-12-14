@@ -113,38 +113,38 @@ export default function PartnerUsPage() {
         intro="A promising growth opportunity — partner with one of India's most awarded financial services brands."
         crumbs={[{ label: "Home", href: "/" }, { label: "Partner Us" }]}
       >
-        <section className="relative overflow-hidden rounded-3xl bg-[#082b4c] p-8 text-white sm:p-10 lg:p-12">
+        <section className="relative overflow-hidden rounded-3xl bg-[#082b4c] p-5 text-white sm:p-10 lg:p-12">
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-[#8a6b28]/30 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 size-80 bg-white/[0.06] blur-3xl rounded-full" />
           <div className="relative">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#e8c96a]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#e8c96a] sm:text-[11px] sm:tracking-[0.22em]">
               A promising growth opportunity
             </p>
-            <h2 className="mt-3 max-w-xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+            <h2 className="mt-3 max-w-xl text-[22px] font-bold leading-snug tracking-tight sm:text-3xl sm:leading-tight">
               Grow your business on a brand India already trusts.
             </h2>
-            <dl className="mt-7 grid max-w-lg grid-cols-3 gap-4">
+            <dl className="mt-6 grid max-w-lg grid-cols-3 gap-2.5 sm:mt-7 sm:gap-4">
               {[
                 { value: "33+", label: "Years of trust" },
                 { value: "440+", label: "Cities covered" },
                 { value: "2,400+", label: "Partner network" },
               ].map((s) => (
-                <div key={s.label} className="rounded-2xl border border-white/15 bg-white/[0.07] px-3 py-4 text-center backdrop-blur-sm">
-                  <dd className="text-2xl font-bold tabular-nums tracking-tight text-white sm:text-3xl">{s.value}</dd>
-                  <dt className="mt-1 text-[10px] font-semibold uppercase leading-4 tracking-[0.1em] text-white/60">{s.label}</dt>
+                <div key={s.label} className="min-w-0 rounded-2xl border border-white/15 bg-white/[0.07] px-2 py-3 text-center backdrop-blur-sm sm:px-3 sm:py-4">
+                  <dd className="truncate text-xl font-bold tabular-nums tracking-tight text-white sm:text-3xl">{s.value}</dd>
+                  <dt className="mt-1 text-[9px] font-semibold uppercase leading-[1.5] tracking-[0.08em] text-white/60 sm:text-[10px] sm:tracking-[0.1em] sm:leading-4">{s.label}</dt>
                 </div>
               ))}
             </dl>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
               <Link
                 href="/contact-us"
-                className="inline-flex items-center justify-center rounded-full bg-[#e8c96a] px-6 py-2.5 text-sm font-bold text-[#082b4c] transition hover:bg-[#f3d68a]"
+                className="inline-flex w-full items-center justify-center rounded-full bg-[#e8c96a] px-6 py-2.5 text-sm font-bold text-[#082b4c] transition hover:bg-[#f3d68a] sm:w-auto"
               >
                 Drop an enquiry
               </Link>
               <a
                 href="tel:+911140815200"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center rounded-full border border-white/30 px-6 py-2.5 text-sm font-semibold text-white transition hover:border-white/60 hover:bg-white/10 sm:w-auto"
               >
                 +91-11-40815200
               </a>
