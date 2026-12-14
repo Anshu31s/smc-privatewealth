@@ -6,11 +6,43 @@ import { cn } from "@/lib/utils";
 
 export type Leader = {
   name: string;
-  role: string;
   shortRole: string;
+  role: string;
   image: string;
   bio: string[];
 };
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-3.5">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
+
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-3.5">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-3.5">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+const SOCIALS = [
+  { label: "Facebook", href: "https://www.facebook.com/SMCPrivateWealth", Icon: FacebookIcon },
+  { label: "X", href: "https://twitter.com/SMCPvtWealth", Icon: XIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/smc-wealth-private", Icon: LinkedInIcon },
+];
 
 export function LeadershipTeam({ team }: { team: Leader[] }) {
   const [active, setActive] = useState(0);
@@ -18,57 +50,75 @@ export function LeadershipTeam({ team }: { team: Leader[] }) {
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label="Management team"
-        className="-mx-6 flex gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
-      >
+      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((m, i) => {
           const selected = i === active;
           return (
-            <button
+            <div
               key={m.name}
-              role="tab"
-              aria-selected={selected}
+              role="button"
+              tabIndex={0}
+              aria-pressed={selected}
+              aria-label={`View ${m.name}`}
               onClick={() => setActive(i)}
-              className={cn(
-                "flex w-56 shrink-0 items-center gap-3 rounded-2xl border p-3 text-left transition sm:w-64",
-                selected
-                  ? "border-[#082b4c] bg-[#082b4c] text-white"
-                  : "border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50",
-              )}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActive(i);
+                }
+              }}
+              className="cursor-pointer outline-none"
             >
-              <span className="relative block size-12 shrink-0 overflow-hidden rounded-full bg-[#f5f5f4]">
-                <Image
-                  src={m.image}
-                  alt=""
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="min-w-0">
-                <span className="block truncate text-sm font-bold">{m.name}</span>
+              <div className="relative">
                 <span
                   className={cn(
-                    "block truncate text-[11px] uppercase tracking-wider",
-                    selected ? "text-white/65" : "text-slate-500",
+                    "block aspect-[4/5] w-full overflow-hidden rounded-2xl transition",
+                    selected
+                      ? "ring-2 ring-[#8a6b28] ring-offset-2"
+                      : "ring-1 ring-slate-200",
                   )}
                 >
-                  {m.shortRole}
+                  <Image
+                    src={m.image}
+                    alt={m.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                  />
                 </span>
+                <span className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-[#082b4c]/95 px-4 py-2.5 text-white shadow-lg backdrop-blur">
+                  {SOCIALS.map(({ label, href, Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${m.name} on ${label}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="grid size-7 place-items-center rounded-full transition hover:bg-white/15"
+                    >
+                      <Icon />
+                    </a>
+                  ))}
+                </span>
+              </div>
+              <span className="mt-8 block text-center">
+                <span className="block text-lg font-bold tracking-tight text-slate-900">
+                  {m.name}
+                </span>
+                <span className="mt-1 block text-[13px] text-slate-500">{m.shortRole}</span>
               </span>
-            </button>
+            </div>
           );
         })}
       </div>
 
       <article
         key={member.name}
-        className="mt-6 overflow-hidden rounded-2xl bg-[#f5f5f4]"
+        className="mt-12 overflow-hidden rounded-2xl bg-[#f5f5f4]"
       >
-        <div className="grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
-          <div className="relative aspect-[4/3] w-full md:aspect-auto md:h-full md:min-h-[340px]">
+        <div className="grid md:grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
+          <div className="relative min-h-64 md:min-h-[320px]">
             <Image
               src={member.image}
               alt={member.name}
