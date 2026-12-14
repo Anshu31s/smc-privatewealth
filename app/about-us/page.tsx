@@ -47,10 +47,10 @@ export default function AboutUsPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <Navbar />
-      <main className="mx-auto w-full max-w-[1440px] px-6 pb-20 pt-6 sm:px-10">
+      <main className="w-full pb-20">
         {/* Banner */}
-        <section className="relative overflow-hidden rounded-[28px]">
-          <span className="relative block aspect-[4/5] w-full sm:aspect-[16/7]">
+        <section className="relative overflow-hidden">
+          <span className="relative block aspect-[4/5] w-full sm:aspect-[21/9] sm:min-h-[420px]">
             <Image
               src="/images/home-slider4.jpg"
               alt="SMC Private Wealth relationship manager with a client"
@@ -64,29 +64,33 @@ export default function AboutUsPage() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#082b4c]/85 via-[#082b4c]/25 to-[#082b4c]/10"
           />
-          <div className="absolute inset-x-0 bottom-0 flex min-h-[55%] flex-col justify-end p-6 sm:p-10">
-            <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">
-              About Us
-            </h1>
-            <p className="mt-3 max-w-2xl text-[14px] leading-6 text-white/85 sm:text-[15px] sm:leading-7">
-              Our consultants understand the importance of maintaining long-lasting
-              business relationships with clients — to deliver specific investment
-              solutions for long-term success.
-            </p>
-            <nav
-              aria-label="Breadcrumb"
-              className="mt-4 flex items-center gap-1.5 text-[13px] text-white/70"
-            >
-              <Link href="/" className="transition-colors hover:text-white">
-                Home
-              </Link>
-              <ChevronRight aria-hidden className="size-3.5 text-white/40" />
-              <span aria-current="page" className="font-medium text-white">
+          <div className="absolute inset-x-0 bottom-0">
+            <div className="mx-auto w-full max-w-[1440px] px-6 pb-6 sm:px-10 sm:pb-8">
+              <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">
                 About Us
-              </span>
-            </nav>
+              </h1>
+              <p className="mt-3 max-w-2xl text-[14px] leading-6 text-white/85 sm:text-[15px] sm:leading-7">
+                Our consultants understand the importance of maintaining long-lasting
+                business relationships with clients — to deliver specific investment
+                solutions for long-term success.
+              </p>
+              <nav
+                aria-label="Breadcrumb"
+                className="mt-4 flex items-center gap-1.5 text-[13px] text-white/70"
+              >
+                <Link href="/" className="transition-colors hover:text-white">
+                  Home
+                </Link>
+                <ChevronRight aria-hidden className="size-3.5 text-white/40" />
+                <span aria-current="page" className="font-medium text-white">
+                  About Us
+                </span>
+              </nav>
+            </div>
           </div>
         </section>
+
+        <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10">
 
         {/* Founder */}
         <section className="mt-12 grid items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
@@ -162,6 +166,7 @@ export default function AboutUsPage() {
             ))}
           </div>
         </section>
+        </div>
       </main>
       <SiteFooter />
     </div>
