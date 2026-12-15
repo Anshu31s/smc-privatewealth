@@ -50,7 +50,7 @@ export default function AboutUsPage() {
       <main className="w-full pb-20">
         {/* Banner */}
         <section className="relative overflow-hidden">
-          <span className="relative block aspect-[4/5] w-full sm:aspect-[21/9] sm:min-h-[420px]">
+          <span className="relative block aspect-[4/3] w-full sm:aspect-[21/8] sm:max-h-[520px] sm:min-h-[360px]">
             <Image
               src="/images/home-slider4.jpg"
               alt="SMC Private Wealth relationship manager with a client"

@@ -11,6 +11,12 @@ export const metadata = {
 const TEAM = [
   {
     name: "Dr. D.K Aggarwal",
+    tag: "CMD",
+    stats: [
+      { value: "28+ yrs", label: "Experience" },
+      { value: "ICAI", label: "Fellow" },
+      { value: "PHDCCI", label: "President" },
+    ],
     shortRole: "CMD, SMC Capitals",
     role: "CMD — SMC Capitals Ltd. and SMC Investments & Advisors Ltd.; Chairman & Director — SMC Real Estate Advisors Pvt. Ltd. and SMC Comtrade Ltd.",
     image: "/images/about/leadership/dk-aggarwal.jpg",
@@ -21,6 +27,12 @@ const TEAM = [
   },
   {
     name: "Mr. Ayush Aggarwal",
+    tag: "CIO",
+    stats: [
+      { value: "CIO", label: "SMC Wealth" },
+      { value: "MBA", label: "SPJIMR" },
+      { value: "30%", label: "PMS CAGR" },
+    ],
     shortRole: "Director & CIO",
     role: "Director — SMC Group; CIO — SMC Private Wealth",
     image: "/images/about/leadership/ayush-aggarwal.jpg",
@@ -31,6 +43,12 @@ const TEAM = [
   },
   {
     name: "Ms. Anshika Aggarwal",
+    tag: "Director",
+    stats: [
+      { value: "WTD", label: "SMC Investments" },
+      { value: "CA", label: "ICAI" },
+      { value: "EY", label: "Alumnus" },
+    ],
     shortRole: "Whole Time Director",
     role: "Whole Time Director — SMC Investments and Advisors Ltd.",
     image: "/images/about/leadership/anshika-aggarwal.jpg",
@@ -41,6 +59,12 @@ const TEAM = [
   },
   {
     name: "Mr. S.S Bansal",
+    tag: "CFO",
+    stats: [
+      { value: "20+ yrs", label: "Experience" },
+      { value: "ICAI", label: "Fellow" },
+      { value: "Law", label: "Graduate" },
+    ],
     shortRole: "CFO",
     role: "CFO — SMC Investments and Advisors",
     image: "/images/about/leadership/ss-bansal.jpg",
