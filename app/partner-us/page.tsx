@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   Award,
   Boxes,
   ChevronDown,
+  ChevronRight,
   Cpu,
   GraduationCap,
   LineChart,
@@ -14,7 +16,6 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
-import { AboutShell } from "@/components/about-shell";
 
 const REASONS = [
   "Wide range of financial products and services",
@@ -107,12 +108,49 @@ export default function PartnerUsPage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <Navbar />
-      <AboutShell
-        title="Become an SMC Business Partner"
-        eyebrow="Partner Us"
-        intro="A promising growth opportunity — partner with one of India's most awarded financial services brands."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Partner Us" }]}
-      >
+      <main className="w-full pb-20">
+        {/* Banner */}
+        <section className="relative overflow-hidden">
+          <span className="relative block aspect-[4/5] w-full sm:aspect-[21/9] sm:min-h-[420px]">
+            <Image
+              src="/images/home-slider1.jpg"
+              alt="Growing investments with SMC"
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover"
+            />
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#082b4c]/85 via-[#082b4c]/25 to-[#082b4c]/10"
+          />
+          <div className="absolute inset-x-0 bottom-0">
+            <div className="mx-auto w-full max-w-[1440px] px-6 pb-6 sm:px-10 sm:pb-8">
+              <h1 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl">
+                Partner Us
+              </h1>
+              <p className="mt-3 max-w-2xl text-[14px] leading-6 text-white/85 sm:text-[15px] sm:leading-7">
+                A promising growth opportunity — partner with one of India&apos;s most
+                awarded financial services brands.
+              </p>
+              <nav
+                aria-label="Breadcrumb"
+                className="mt-4 flex items-center gap-1.5 text-[13px] text-white/70"
+              >
+                <Link href="/" className="transition-colors hover:text-white">
+                  Home
+                </Link>
+                <ChevronRight aria-hidden className="size-3.5 text-white/40" />
+                <span aria-current="page" className="font-medium text-white">
+                  Partner Us
+                </span>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <div className="mx-auto w-full max-w-[1440px] px-6 pt-10 sm:px-10 sm:pt-12">
         <section className="relative overflow-hidden rounded-3xl bg-[#082b4c] p-5 text-white sm:p-10 lg:p-12">
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-[#8a6b28]/30 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-16 size-80 bg-white/[0.06] blur-3xl rounded-full" />
@@ -266,7 +304,8 @@ export default function PartnerUsPage() {
             </Link>
           </div>
         </section>
-      </AboutShell>
+        </div>
+      </main>
       <SiteFooter />
     </div>
   );
