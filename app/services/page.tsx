@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesCombined, Layers3, Sprout } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
+import { ServiceCards } from "@/components/service-cards";
 import { SERVICE_GROUPS } from "@/lib/services";
 import styles from "./services.module.css";
 
@@ -45,7 +46,7 @@ export default function ServicesPage() {
           const category = categories[index];
           return <section id={category.id} key={group.title} className={styles.serviceSection} aria-labelledby={`${category.id}-title`}>
             <div className={styles.groupIntro}><category.icon size={28} strokeWidth={1.5} aria-hidden="true" /><h2 id={`${category.id}-title`}>{category.title}</h2><p className={styles.groupDescription}>{category.description}</p><span className={styles.serviceCount}>{String(group.entries.length).padStart(2, "0")} services to explore <ArrowRight size={16} aria-hidden="true" /></span></div>
-            <div className={styles.serviceGrid}>{group.entries.map((entry) => <Link key={entry.title} href={entry.href} {...(entry.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={styles.serviceCard}><span className={styles.cardCategory}>{entry.category}</span><h3>{entry.title}</h3><p>{entry.brief}</p><span className={styles.cardAction}>{entry.external ? "Visit specialist website" : "Explore service"}<ArrowUpRight size={17} aria-hidden="true" /></span>{entry.external && <span className="sr-only"> (opens in a new tab)</span>}</Link>)}</div>
+            <ServiceCards entries={group.entries} />
           </section>;
         })}</div>
         <section className={styles.contact} aria-labelledby="contact-title"><div><h2 id="contact-title">Not sure where to start?</h2></div><div><p>Talk to our team about your investment needs. We’ll help you understand the available options.</p><Link href="/contact-us" className={styles.primaryButton}>Start a conversation <ArrowUpRight size={18} aria-hidden="true" /></Link></div></section>
