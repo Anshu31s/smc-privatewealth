@@ -74,23 +74,42 @@ export function ServiceCards({ entries }: { entries: ServiceIndexEntry[] }) {
   return (
     <>
       <div className={styles.serviceGrid}>
-        {entries.map((entry) => (
-          <button
-            key={entry.title}
-            type="button"
-            onClick={() => setSelected(entry)}
-            className={`${styles.serviceCard} cursor-pointer text-left`}
-            aria-haspopup="dialog"
-          >
-            <span className={styles.cardCategory}>{entry.category}</span>
-            <h3>{entry.title}</h3>
-            <p>{entry.brief}</p>
-            <span className={styles.cardAction}>
-              {entry.external ? "Visit specialist website" : "Explore service"}
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </span>
-          </button>
-        ))}
+        {entries.map((entry) =>
+          entry.external ? (
+            <a
+              key={entry.title}
+              href={entry.href}
+              target="_blank"
+              rel="noreferrer"
+              className={`${styles.serviceCard} cursor-pointer text-left`}
+            >
+              <span className={styles.cardCategory}>{entry.category}</span>
+              <h3>{entry.title}</h3>
+              <p>{entry.brief}</p>
+              <span className={styles.cardAction}>
+                Visit specialist website
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <button
+              key={entry.title}
+              type="button"
+              onClick={() => setSelected(entry)}
+              className={`${styles.serviceCard} cursor-pointer text-left`}
+              aria-haspopup="dialog"
+            >
+              <span className={styles.cardCategory}>{entry.category}</span>
+              <h3>{entry.title}</h3>
+              <p>{entry.brief}</p>
+              <span className={styles.cardAction}>
+                Explore service
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </span>
+            </button>
+          ),
+        )}
       </div>
 
       {selected ? (
