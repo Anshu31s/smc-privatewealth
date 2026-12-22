@@ -63,8 +63,8 @@ const css =
   ".lmc-ghost-a .lmc-gstat:first-child{padding-left:0}" +
   ".lmc-ghost-b{padding:7px;container-type:inline-size}" +
   ".lmc-ghost-b .lmc-gframe{flex:none;height:40%;min-height:120px}" +
-  ".lmc-ghost-b .lmc-body{flex:none;padding:16px 12px 10px 12px}" +
-  ".lmc-ghost-b .lmc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}" +
+  ".lmc-ghost-b .lmc-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 12px 24px}" +
+  ".lmc-ghost-b .lmc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:auto;padding-top:16px}" +
   ".lmc-ghost-b .lmc-gstats{display:flex;gap:12px}" +
   ".lmc-ghost-b .lmc-gbtn{margin-left:auto}" +
   ".lmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;letter-spacing:-.02em;line-height:1.18}" +
