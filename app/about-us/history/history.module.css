@@ -1,15 +1,15 @@
 .page { background: #f7f9fb; color: #092b43; }
-.page main { font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+.page main { font-family: inherit; }
 .hero { background: white; }
 .heroInner { max-width: 1240px; margin: auto; padding: 26px 32px 0; }
 .crumbs { display: flex; gap: 12px; font-size: 12px; color: #70808d; }
 .crumbs span:last-child { color: #092b43; font-weight: 600; }
 .heroGrid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 64px; padding: 40px 0 38px; }
-.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #947229; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .22em; color: #947229; }
 .eyebrow::before { content: ''; width: 22px; height: 2px; background: #b49753; }
-.hero h1 { font-size: clamp(36px, 3.7vw, 50px); line-height: 1.12; letter-spacing: -.045em; font-weight: 750; margin: 19px 0; }
+.hero h1 { font-size: clamp(36px, 3.7vw, 48px); line-height: 1.05; letter-spacing: -.025em; font-weight: 700; margin: 19px 0; }
 .hero h1 > span { color: #a17f36; }
-.heroDescription { max-width: 455px; color: #5c6c79; font-size: 14px; line-height: 1.85; }
+.heroDescription { max-width: 455px; color: #5c6c79; font-size: 15px; line-height: 28px; }
 .explore { display: inline-flex; align-items: center; gap: 24px; margin-top: 25px; background: #092b43; color: white; padding: 13px 19px; border-radius: 5px; font-size: 12px; font-weight: 600; }
 .explore > span { display: flex; }.explore:hover { background: #164663; }
 .heroVisual { height: 325px; position: relative; overflow: hidden; border-radius: 9px; background: #092b43; }
@@ -17,7 +17,7 @@
 .heroVisual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #062438e6, transparent 65%); }
 .imageCaption { position: absolute; z-index: 1; bottom: 24px; left: 27px; color: white; }
 .imageCaption > span { font-size: 9px; letter-spacing: .18em; color: #e6cb8b; font-weight: 700; }
-.imageCaption strong { display: block; font-size: 49px; font-weight: 750; letter-spacing: -.03em; line-height: 1.2; margin-top: 6px; }
+.imageCaption strong { display: block; font-size: 49px; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; margin-top: 6px; }
 .imageCaption p { font-size: 11px; color: #dce5ec; margin-top: 5px; }
 .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #e6eaf0; padding: 23px 0; }
 .principles > div { display: flex; justify-content: center; align-items: center; gap: 13px; border-left: 1px solid #e6eaf0; }
@@ -29,7 +29,7 @@
 .chapters a { font-size: 13px; font-weight: 700; }.chapters small { font-size: 10px; font-weight: 400; color: #73808b; margin-left: 12px; }.chapters a:hover { color: #9b772c; }
 .journey { max-width: 1100px; margin: auto; padding: 62px 0; scroll-margin-top: 90px; }
 .sectionIntro { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 55px; padding-bottom: 43px; }
-.sectionIntro h2 { font-size: 32px; line-height: 1.18; letter-spacing: -.035em; font-weight: 700; margin-top: 14px; max-width: 370px; }
+.sectionIntro h2 { font-size: 32px; line-height: 1.18; letter-spacing: -.025em; font-weight: 700; margin-top: 14px; max-width: 370px; }
 .sectionIntro > p { font-size: 13px; line-height: 1.85; color: #637481; }
 .timeline { position: relative; list-style: none; margin: 0; padding: 0; }
 .timeline::before { content: ''; position: absolute; width: 2px; left: calc(50% - 1px); top: 0; bottom: 0; background: #dce3e9; }
@@ -37,7 +37,7 @@
 .timeline > li { z-index: 1; }
 .milestone { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 74px; align-items: start; padding-bottom: 28px; scroll-margin-top: 100px; }
 .yearLabel { text-align: right; padding-top: 23px; }
-.yearLabel > span { display: block; font-size: 42px; font-weight: 750; letter-spacing: -.045em; line-height: 1; color: #092b43; font-variant-numeric: tabular-nums; }
+.yearLabel > span { display: block; font-size: 42px; font-weight: 700; letter-spacing: -.025em; line-height: 1; color: #092b43; font-variant-numeric: tabular-nums; }
 .yearLabel small { display: block; font-size: 8px; font-weight: 600; letter-spacing: .1em; color: #81909a; margin-top: 10px; }
 .node { position: absolute; top: 37px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #b49a5b; border: 3px solid #f7f9fb; box-shadow: 0 0 0 1px #b49a5b; }
 .card { background: white; border: 1px solid #e2e7ec; border-radius: 8px; padding: 25px 27px; position: relative; box-shadow: 0 3px 12px #092b4304; }
@@ -51,7 +51,7 @@
 .featured .card { background: #092b43; border-color: #092b43; color: white; border-top: 3px solid #b49a5b; }.featured .cardNumber { background: #ffffff12; color: #e6cb8b; }.featured .card li p > span { color: #c2ced7; }.featured .yearLabel > span { color: #a17f36; }
 .wealthNote { display: block; border-top: 1px solid #ffffff26; padding-top: 16px; margin-top: 21px; font-size: 8px; font-weight: 700; letter-spacing: .08em; color: #e6cb8b; line-height: 1.7; }
 .continues { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }.continues > span { width: 9px; height: 9px; border-radius: 50%; background: #b49a5b; margin-bottom: 18px; }.continues p { font-size: 20px; font-weight: 700; letter-spacing: -.025em; }.continues small { font-size: 11px; color: #71818d; margin-top: 8px; }
-.nextChapter { max-width: 1176px; margin: 0 auto 65px; background: #092b43; border-radius: 9px; padding: 40px 45px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; color: white; }.nextChapter .eyebrow { color: #dfc78f; }.nextChapter h2 { font-size: 33px; line-height: 1.15; font-weight: 700; letter-spacing: -.035em; margin-top: 17px; }.nextChapter > div > p:not(.eyebrow) { font-size: 13px; line-height: 1.9; color: #c4d1da; max-width: 360px; }.nextChapter a { display: inline-flex; align-items: center; gap: 24px; margin-top: 20px; background: #dfc78f; color: #092b43; font-size: 12px; font-weight: 700; padding: 13px 18px; border-radius: 4px; }
+.nextChapter { max-width: 1176px; margin: 0 auto 65px; background: #092b43; border-radius: 9px; padding: 40px 45px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; color: white; }.nextChapter .eyebrow { color: #dfc78f; }.nextChapter h2 { font-size: 33px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; margin-top: 17px; }.nextChapter > div > p:not(.eyebrow) { font-size: 13px; line-height: 1.9; color: #c4d1da; max-width: 360px; }.nextChapter a { display: inline-flex; align-items: center; gap: 24px; margin-top: 20px; background: #dfc78f; color: #092b43; font-size: 12px; font-weight: 700; padding: 13px 18px; border-radius: 4px; }
 .page a:focus-visible { outline: 2px solid #b49a5b; outline-offset: 5px; }
 .yearLabel > span, .yearLabel small, .card, .card h3, .cardNumber, .node, .card::before { transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .featured .yearLabel > span { color: #092b43; }
@@ -67,5 +67,5 @@
 @media(prefers-reduced-motion: reduce) { .yearLabel > span, .yearLabel small, .card, .card h3, .cardNumber, .node, .card::before { transition: none; } }
 @media(max-width: 1240px) { .chapters, .nextChapter { margin-left: 32px; margin-right: 32px; }.journey { margin-left: 50px; margin-right: 50px; } }
 @media(max-width: 900px) { .heroGrid { gap: 30px; }.heroVisual { height: 310px; }.hero h1 { font-size: 39px; }.chapters small { display: block; margin: 5px 0 0; }.sectionIntro { gap: 30px; }.milestone { column-gap: 50px; }.card { padding: 23px; }.card::before { width: 20px; left: -21px; }.milestone:nth-child(even) .card::before { right: -21px; } }
-@media(max-width: 640px) { .heroInner { padding: 20px 22px 0; }.heroGrid { grid-template-columns: 1fr; padding: 30px 0 25px; gap: 27px; }.hero h1 { font-size: 36px; }.heroDescription { font-size: 13px; }.heroVisual { height: 225px; }.imageCaption { left: 20px; bottom: 18px; }.imageCaption strong { font-size: 38px; }.principles { padding: 18px 0; gap: 10px; }.principles > div { display: block; text-align: center; padding-left: 5px; }.principles svg { width: 18px; margin: 0 auto 8px; }.principles strong { font-size: 10px; }.principles small { font-size: 8px; line-height: 1.5; }.chapters, .nextChapter { margin-left: 22px; margin-right: 22px; }.chapters { gap: 12px; padding: 17px 13px; margin-top: 18px; }.chapters > span, .chapters > svg { display: none; }.chapters a { font-size: 11px; }.chapters small { font-size: 9px; }.journey { margin: 0 22px; padding: 40px 0; }.sectionIntro { display: block; padding-bottom: 30px; }.sectionIntro h2 { font-size: 29px; }.sectionIntro > p { font-size: 12px; margin-top: 17px; }.timeline::before { left: 5px; }.milestone { display: flex; flex-direction: column; padding-left: 28px; padding-bottom: 25px; gap: 14px; }.yearLabel, .milestone:nth-child(even) .yearLabel { text-align: left; padding: 0; display: flex; align-items: center; gap: 13px; }.yearLabel > span { font-size: 33px; }.yearLabel small { font-size: 7px; margin: 0; }.node { top: 11px; left: 0; }.card { width: 100%; padding: 21px; }.card::before { display: none; }.card h3 { font-size: 19px; }.nextChapter { grid-template-columns: 1fr; gap: 22px; padding: 28px 24px; margin-bottom: 40px; }.nextChapter h2 { font-size: 29px; } }
+@media(max-width: 640px) { .heroInner { padding: 20px 22px 0; }.heroGrid { grid-template-columns: 1fr; padding: 30px 0 25px; gap: 27px; }.hero h1 { font-size: 36px; }.heroDescription { font-size: 15px; }.heroVisual { height: 225px; }.imageCaption { left: 20px; bottom: 18px; }.imageCaption strong { font-size: 38px; }.principles { padding: 18px 0; gap: 10px; }.principles > div { display: block; text-align: center; padding-left: 5px; }.principles svg { width: 18px; margin: 0 auto 8px; }.principles strong { font-size: 10px; }.principles small { font-size: 8px; line-height: 1.5; }.chapters, .nextChapter { margin-left: 22px; margin-right: 22px; }.chapters { gap: 12px; padding: 17px 13px; margin-top: 18px; }.chapters > span, .chapters > svg { display: none; }.chapters a { font-size: 11px; }.chapters small { font-size: 9px; }.journey { margin: 0 22px; padding: 40px 0; }.sectionIntro { display: block; padding-bottom: 30px; }.sectionIntro h2 { font-size: 29px; }.sectionIntro > p { font-size: 12px; margin-top: 17px; }.timeline::before { left: 5px; }.milestone { display: flex; flex-direction: column; padding-left: 28px; padding-bottom: 25px; gap: 14px; }.yearLabel, .milestone:nth-child(even) .yearLabel { text-align: left; padding: 0; display: flex; align-items: center; gap: 13px; }.yearLabel > span { font-size: 33px; }.yearLabel small { font-size: 7px; margin: 0; }.node { top: 11px; left: 0; }.card { width: 100%; padding: 21px; }.card::before { display: none; }.card h3 { font-size: 19px; }.nextChapter { grid-template-columns: 1fr; gap: 22px; padding: 28px 24px; margin-bottom: 40px; }.nextChapter h2 { font-size: 29px; } }
 @media(max-width: 640px) { .timeline::after { left: 5px; } }

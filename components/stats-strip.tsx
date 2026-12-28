@@ -66,7 +66,7 @@ export function StatsStrip() {
                     cy="50"
                     r="46"
                     fill="none"
-                    stroke="#e85d0c"
+                    stroke="#8a6b28"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                     strokeDasharray={visible ? '252 289' : '0 289'}
