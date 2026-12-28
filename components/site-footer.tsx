@@ -198,6 +198,16 @@ export function SiteFooter() {
             </p>
           </div>
         </div>
+        <div className="flex justify-end pb-5">
+          <a
+            href="http://203.145.169.38:8081/FAWNEW/FAWorkstation/login.aspx"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm text-xs text-muted-foreground transition-colors hover:text-[#8a6b28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a6b28]"
+          >
+            MF Login
+          </a>
+        </div>
       </div>
     </div>
   );
