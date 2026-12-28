@@ -28,22 +28,39 @@ const services: Service[] = [
   { title: 'Unlisted Equities', category: 'Pre-IPO', description: 'Early access to unlisted shares of promising public limited companies before they list.', icon: '/images/services/unlisted-equities.svg', href: '/services/unlisted-equities' },
 ];
 
-const CARD_STEP = 400;
-
 export function FeatureCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [isStart, setIsStart] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
+  // Number of scroll positions: slides − visible + 1 (e.g. 10 − 3 + 1 = 8 on desktop).
+  const [positions, setPositions] = useState(services.length);
   const drag = useRef({ down: false, startX: 0, startScroll: 0, moved: false });
+
+  // Card width + gap, measured from the DOM so scroll math stays correct at any breakpoint.
+  const getStep = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return 380;
+    const card = el.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 20;
+    return (card?.offsetWidth ?? 360) + gap;
+  }, []);
 
   const updateState = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
     const max = el.scrollWidth - el.clientWidth;
     setProgress(max > 0 ? el.scrollLeft / max : 0);
-    const index = Math.round(el.scrollLeft / CARD_STEP);
-    setActive(Math.min(Math.max(index, 0), services.length - 1));
-  }, []);
+    setIsStart(el.scrollLeft <= 4);
+    setIsEnd(el.scrollLeft >= max - 4);
+    const step = getStep();
+    const visible = Math.max(1, Math.round(el.clientWidth / step));
+    const maxIndex = Math.max(0, services.length - visible);
+    setPositions(maxIndex + 1);
+    const index = Math.round(el.scrollLeft / step);
+    setActive(Math.min(Math.max(index, 0), maxIndex));
+  }, [getStep]);
 
   useEffect(() => {
     updateState();
@@ -58,11 +75,11 @@ export function FeatureCarousel() {
   }, [updateState]);
 
   const scroll = (direction: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: direction * CARD_STEP * 1.5, behavior: 'smooth' });
+    trackRef.current?.scrollBy({ left: direction * getStep(), behavior: 'smooth' });
   };
 
   const goTo = (index: number) => {
-    trackRef.current?.scrollTo({ left: index * CARD_STEP, behavior: 'smooth' });
+    trackRef.current?.scrollTo({ left: index * getStep(), behavior: 'smooth' });
   };
 
   // Drag-free (Apple-style) dragging
@@ -82,13 +99,17 @@ export function FeatureCarousel() {
     drag.current.down = false;
   };
 
+  const arrowClass =
+    'grid size-11 place-items-center rounded-full bg-white text-[#082b4c] shadow-sm ring-1 ring-slate-900/10 transition hover:bg-[#082b4c] hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-35';
+
   return (
     <section id="services" aria-labelledby="feature-carousel-heading" className="overflow-hidden bg-[#fafaf8] py-14 sm:py-20">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
-        {/* Header — Apple gallery style */}
+        {/* Header */}
         <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a6b28]">
+            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8a6b28]">
+              <span className="h-px w-10 bg-[#8a6b28]" aria-hidden="true" />
               SMC Private Wealth
             </p>
             <h2
@@ -102,42 +123,43 @@ export function FeatureCarousel() {
             </p>
           </div>
 
-          {/* Circular prev / next — Apple style */}
+          {/* Prev / next */}
           <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => scroll(-1)}
+              disabled={isStart}
               aria-label="Previous services"
-              className="grid size-11 place-items-center rounded-full bg-[#f4ecd8] text-[#082b4c] transition hover:bg-[#eadbb5] active:scale-95 disabled:opacity-40"
+              className={arrowClass}
             >
               <ArrowLeft className="size-5" strokeWidth={1.8} />
             </button>
             <button
               type="button"
               onClick={() => scroll(1)}
+              disabled={isEnd}
               aria-label="Next services"
-              className="grid size-11 place-items-center rounded-full bg-[#f4ecd8] text-[#082b4c] transition hover:bg-[#eadbb5] active:scale-95 disabled:opacity-40"
+              className={arrowClass}
             >
               <ArrowRight className="size-5" strokeWidth={1.8} />
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Track — full-bleed, drag-free */}
+      {/* Track — inside the container so the next card is fully hidden until scrolled */}
       <div
         ref={trackRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
-        className="flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-6 pb-2 pt-1 scroll-px-6 [scrollbar-width:none] active:cursor-grabbing sm:px-10 sm:scroll-px-10 lg:px-[max(4rem,calc((100vw-1440px)/2+4rem))] lg:scroll-px-[max(4rem,calc((100vw-1440px)/2+4rem))] [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 pt-2 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
       >
         {services.map((service, i) => (
           <article
             key={service.title}
             aria-label={`${String(i + 1).padStart(2, '0')} — ${service.title}`}
-            className={`group relative flex h-[480px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[26px] bg-[#082b4c] transition-transform duration-300 hover:-translate-y-1.5 sm:w-[360px] sm:max-w-[360px]`}
+            className="group relative flex h-[500px] w-full shrink-0 snap-start flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_2px_16px_rgba(8,43,76,0.06)] ring-1 ring-slate-900/[0.07] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(8,43,76,0.14)] sm:w-[calc((100%_-_20px)/2)] lg:w-[calc((100%_-_40px)/3)]"
             onClickCapture={(e) => {
               // prevent accidental navigation after drag
               if (drag.current.moved) {
@@ -147,76 +169,79 @@ export function FeatureCarousel() {
               }
             }}
           >
-            {service.image ? (
-              <>
+            {/* Photo */}
+            <div className="relative h-[218px] shrink-0 overflow-hidden bg-[#082b4c]">
+              {service.image ? (
                 <Image
                   src={service.image}
                   alt=""
                   fill
-                  sizes="(max-width: 640px) 340px, 360px"
-                  className={`pointer-events-none object-cover transition-transform duration-700 group-hover:scale-[1.04] ${service.position ?? "object-center"}`}
+                  sizes="(max-width: 640px) 340px, (max-width: 1024px) 50vw, 424px"
+                  className={`pointer-events-none object-cover transition-transform duration-700 group-hover:scale-[1.05] ${service.position ?? 'object-center'}`}
                   draggable={false}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,43,76,0.22)_0%,rgba(8,43,76,0.08)_30%,rgba(6,25,45,0.88)_58%,rgba(6,25,45,0.98)_100%)]" aria-hidden="true" />
-              </>
-            ) : (
-              <>
-                <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#8a6b28]/25 blur-3xl" aria-hidden="true" />
-                <div className="pointer-events-none absolute -bottom-24 -left-16 size-60 rounded-full bg-black/25 blur-3xl" aria-hidden="true" />
-                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,#0a2240_0%,#082b4c_55%,#0a1e38_100%)]" aria-hidden="true" />
-              </>
-            )}
-
-            {/* Top row: category label + index */}
-            <div className="relative flex items-start justify-between p-6">
-              <span className="inline-flex items-center rounded-full bg-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+              ) : (
+                <>
+                  <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[#8a6b28]/30 blur-3xl" aria-hidden="true" />
+                  <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,#0a2240_0%,#082b4c_55%,#0a1e38_100%)]" aria-hidden="true" />
+                  <Image
+                    width={96}
+                    height={96}
+                    src={service.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 object-contain opacity-25 brightness-0 invert"
+                    draggable={false}
+                  />
+                </>
+              )}
+              <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#082b4c] shadow-sm">
                 {service.category}
               </span>
-              <span className="text-[13px] font-medium tabular-nums text-white/60">
+              <span className="absolute right-4 top-4 rounded-full bg-black/30 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
                 {String(i + 1).padStart(2, '0')}
               </span>
             </div>
 
-            {/* Bottom caption */}
-            <div className="relative p-6 pt-0">
-              {/* service icon chip */}
-              <span className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl bg-white/12 p-2 backdrop-blur-md ring-1 ring-white/20">
+            {/* Body */}
+            <div className="relative flex flex-1 flex-col px-6 pb-6">
+              {/* Icon chip overlapping the photo */}
+              <span className="-mt-7 mb-4 inline-flex size-14 items-center justify-center self-start rounded-2xl bg-[#082b4c] shadow-md ring-4 ring-white">
                 <Image width={28} height={28} src={service.icon} alt="" aria-hidden="true" className="size-7 object-contain brightness-0 invert" draggable={false} />
               </span>
-              <h3 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.01em] text-white">
+              <h3 className="line-clamp-2 min-h-[56px] text-[21px] font-semibold leading-snug tracking-[-0.01em] text-[#082b4c]">
                 {service.title}
               </h3>
-              <p className="mt-2.5 line-clamp-3 text-sm leading-6 text-white/70">
+              <p className="mt-2.5 line-clamp-3 min-h-[72px] text-sm leading-6 text-[#5b6b7c]">
                 {service.description}
               </p>
 
-              <div className="mt-5 flex items-center justify-between gap-3">
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
                 <a
                   href={service.href}
                   target={service.href.startsWith('http') ? '_blank' : undefined}
                   rel={service.href.startsWith('http') ? 'noreferrer' : undefined}
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#082b4c] transition hover:bg-[#f4ecd8]"
+                  className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#082b4c]"
                 >
                   Explore
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+                  <span className="grid size-8 place-items-center rounded-full border border-[#082b4c]/25 text-[#082b4c] transition duration-300 group-hover:border-[#082b4c] group-hover:bg-[#082b4c] group-hover:text-white">
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+                  </span>
                 </a>
-                <span className="hidden text-xs font-medium tabular-nums text-white/50 sm:block">
+                <span className="text-xs font-medium tabular-nums text-slate-400">
                   {String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
                 </span>
               </div>
             </div>
           </article>
         ))}
-
-        {/* End spacer so last card can center */}
-        <div className="w-1 shrink-0" aria-hidden="true" />
       </div>
 
-      {/* Footer: dots + progress bar like Apple gallery */}
-      <div className="mx-auto mt-8 flex max-w-[1440px] items-center gap-5 px-6 sm:px-10 lg:px-16">
+      {/* Footer: dots + progress bar */}
+      <div className="mt-6 flex items-center gap-5">
         <div className="flex items-center gap-2" role="tablist" aria-label="Choose service">
-          {services.map((s, i) => (
+          {services.slice(0, positions).map((s, i) => (
             <button
               key={s.title}
               role="tab"
@@ -224,12 +249,12 @@ export function FeatureCarousel() {
               aria-label={`Go to ${s.title}`}
               onClick={() => goTo(i)}
               className={`h-2 rounded-full transition-all duration-300 ${
-                active === i ? 'w-8 bg-[#082b4c]' : 'w-2 bg-[#082b4c]/20 hover:bg-[#082b4c]/40'
+                active === i ? 'w-8 bg-[#082b4c]' : 'w-2 bg-slate-300 hover:bg-slate-400'
               }`}
             />
           ))}
         </div>
-        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#082b4c]/10" aria-hidden="true">
+        <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
           <div
             className="absolute inset-y-0 left-0 rounded-full bg-[#8a6b28] transition-[width] duration-150"
             style={{ width: `${Math.max(progress * 100, 8)}%` }}
@@ -238,6 +263,7 @@ export function FeatureCarousel() {
         <p className="shrink-0 text-xs font-medium tabular-nums text-[#64748b]">
           {String(active + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
         </p>
+      </div>
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 import { User } from "lucide-react";
 
-import type { HTMLAttributes, MouseEvent, KeyboardEvent } from "react";
+import type { HTMLAttributes, MouseEvent, KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -57,6 +57,10 @@ export function CalendlyCarousel({
   const [page, setPage] = useState<number>(0);
   const [progress, setProgress] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [dragX, setDragX] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const dragRef = useRef<{ id: number; startX: number; startY: number; dx: number } | null>(null);
+  const movedRef = useRef<boolean>(false);
   const [tier, setTier] = useState<ScreenTier>("desktop");
   const [viewportWidth, setViewportWidth] = useState<number>(1200);
 
@@ -87,7 +91,7 @@ export function CalendlyCarousel({
   }, []);
 
   useEffect(() => {
-    if (pauseOnHover && isHovered) {
+    if ((pauseOnHover && isHovered) || isDragging) {
       lastTimeRef.current = null;
       return;
     }
@@ -121,7 +125,7 @@ export function CalendlyCarousel({
       }
       lastTimeRef.current = null;
     };
-  }, [page, pauseOnHover, isHovered, autoPlayInterval]);
+  }, [page, pauseOnHover, isHovered, isDragging, autoPlayInterval]);
 
   // Handlers
   const handlePrev = useCallback(() => {
@@ -158,7 +162,57 @@ export function CalendlyCarousel({
     }
   };
 
+  // Drag / swipe (mouse + touch via Pointer Events)
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    dragRef.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, dx: 0 };
+    movedRef.current = false;
+    setIsDragging(true);
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    // Mostly-vertical gesture: let the page scroll instead of dragging the carousel.
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) {
+      dragRef.current = null;
+      setIsDragging(false);
+      setDragX(0);
+      return;
+    }
+    drag.dx = dx;
+    if (Math.abs(dx) > 8) movedRef.current = true;
+    // Soft resistance past the limit so the deck doesn't run away.
+    const limit = 260;
+    const clamped =
+      Math.abs(dx) <= limit ? dx : Math.sign(dx) * (limit + (Math.abs(dx) - limit) * 0.3);
+    setDragX(clamped);
+  };
+
+  const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    dragRef.current = null;
+    setIsDragging(false);
+    setDragX(0);
+    const activeW = tier === "desktop" ? 720 : tier === "tablet" ? 540 : Math.min(340, viewportWidth - 56);
+    const threshold = Math.min(90, Math.max(50, activeW * 0.15));
+    if (drag.dx <= -threshold) {
+      handleNext();
+    } else if (drag.dx >= threshold) {
+      handlePrev();
+    }
+  };
+
   const handleSelectCard = (event: MouseEvent<HTMLDivElement>) => {
+    // A drag that ends on a card still fires click — ignore it.
+    if (movedRef.current) {
+      movedRef.current = false;
+      return;
+    }
     const offsetStr = event.currentTarget.dataset.offset;
 
     if (offsetStr !== undefined) {
@@ -215,7 +269,12 @@ export function CalendlyCarousel({
         id="carousel-view-panel"
         role="tabpanel"
         aria-live="polite"
-        className="relative w-full flex items-center justify-center"
+        aria-label="Drag or swipe to browse testimonials"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="relative w-full flex items-center justify-center cursor-grab touch-pan-y active:cursor-grabbing"
         style={{ height: activeDimensions.height }}
       >
         {VISIBLE_OFFSETS.map((offset) => {
@@ -423,8 +482,8 @@ export function CalendlyCarousel({
               data-offset={offset}
               onClick={handleSelectCard}
               initial={false}
-              animate={getVariant()}
-              transition={TRANSITION_SPRING}
+              animate={{ ...getVariant(), x: getVariant().x + dragX }}
+              transition={isDragging ? { duration: 0 } : TRANSITION_SPRING}
               style={{
                 position: "absolute",
                 left: "50%",
