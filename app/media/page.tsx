@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ALL_NEWS } from "@/lib/news";
 import { BLOG_POSTS } from "@/lib/blog";
 import { cn } from "@/lib/utils";
+import { BlogListing } from "@/components/blog-listing";
 
 type Tab = "coverage" | "blog";
 
@@ -57,6 +58,8 @@ function MediaContent() {
     setIndex(0);
   };
 
+  if (tab === "blog") return <BlogListing onCoverage={() => switchTab("coverage")} />;
+
   return (
     <main className="mx-auto w-full max-w-[1200px] px-6 pb-20 pt-10 sm:px-10">
       {/* Breadcrumb */}
@@ -70,7 +73,7 @@ function MediaContent() {
         </Link>
         <ChevronRight aria-hidden className="size-3.5 text-slate-300" />
         <span aria-current="page" className="font-medium text-slate-900">
-          {tab === "blog" ? "Blog" : "Coverage"}
+          Coverage
         </span>
       </nav>
 
@@ -113,9 +116,7 @@ function MediaContent() {
             fill
             sizes="(max-width: 768px) 100vw, 60vw"
             className={
-              tab === "blog"
-                ? "object-contain"
-                : "object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              "object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             }
           />
         </span>
@@ -177,9 +178,7 @@ function MediaContent() {
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className={
-                  tab === "blog"
-                    ? "object-contain"
-                    : "object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  "object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 }
               />
             </span>
@@ -214,3 +213,5 @@ export default function MediaPage() {
     </div>
   );
 }
+
+

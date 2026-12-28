@@ -1,6 +1,10 @@
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
-import { AboutShell } from "@/components/about-shell";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, Landmark, TrendingUp, Globe2 } from "lucide-react";
+import styles from "./history.module.css";
+import { HistoryTimeline, HistoryMilestone } from "@/components/history-timeline";
 
 export const metadata = {
   title: "History — SMC Private Wealth",
@@ -57,44 +61,81 @@ const MILESTONES: { year: string; items: string[] }[] = [
   { year: "2017", items: ["SMC Insurance POS — IRDA-approved distribution partner for general & life insurance"] },
 ];
 
+const TITLES = [
+  "The first chapter", "Building market access", "A broader foundation",
+  "New markets. New possibilities.", "Knowledge at the core", "More ways to invest",
+  "Expanding our reach", "A defining year", "Managing a world of risk",
+  "Beyond financial markets", "Investing in tomorrow", "Protection within reach",
+];
+
 export default function HistoryPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className={styles.page}>
       <Navbar />
-      <AboutShell
-        title="History"
-        eyebrow="SMC Group · Since 1990"
-        intro="Started in 1990, SMC is a well-diversified financial services company in India & abroad, offering one-stop investment solutions in trading & investments — growing with its clients and creating valuable relationships."
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "About Us", href: "/about-us" },
-          { label: "History" },
-        ]}
-      >
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-          Milestones — our journey over the years
-        </h2>
-        <ol className="mt-8 border-l-2 border-slate-200">
-          {MILESTONES.map((m) => (
-            <li key={m.year} className="relative pb-8 pl-8 last:pb-0">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[7px] top-1 size-3 rounded-full bg-[#8a6b28] ring-4 ring-[#faf3e3]"
-              />
-              <p className="text-sm font-bold tabular-nums tracking-wide text-[#063D52]">
-                {m.year}
-              </p>
-              <ul className="mt-1.5 space-y-1">
-                {m.items.map((item) => (
-                  <li key={item} className="text-[15px] leading-6 text-slate-600">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </AboutShell>
+      <main>
+        <section className={styles.hero}>
+          <div className={styles.heroInner}>
+            <nav className={styles.crumbs} aria-label="Breadcrumb">
+              <Link href="/">Home</Link><span>/</span><Link href="/about-us">About us</Link><span>/</span><span aria-current="page">History</span>
+            </nav>
+            <div className={styles.heroGrid}>
+              <div className={styles.heroCopy}>
+                <p className={styles.eyebrow}>OUR HISTORY · THE SMC GROUP</p>
+                <h1>A legacy of trust.<br /><span>Since 1990.</span></h1>
+                <p className={styles.heroDescription}>From our first step in 1990 to a diversified financial services group. A journey shaped by ambition, enduring relationships and a belief in new possibilities.</p>
+                <a className={styles.explore} href="#journey">Explore our journey <span><ArrowDown size={17} /></span></a>
+              </div>
+              <div className={styles.heroVisual}>
+                <Image src="/images/home-slider1.jpg" alt="Growing plants against a city skyline, representing long-term growth" fill sizes="(max-width: 640px) 100vw, 45vw" preload className={styles.heroImage} />
+                <div className={styles.imageCaption}><span>OUR FOUNDATION</span><strong>1990</strong><p>One vision. A world of possibilities.</p></div>
+              </div>
+            </div>
+            <div className={styles.principles}>
+              <div><Landmark size={21} strokeWidth={1.4} /><span><strong>Rooted in 1990</strong><small>A lasting foundation</small></span></div>
+              <div><TrendingUp size={21} strokeWidth={1.4} /><span><strong>Always evolving</strong><small>Broadening our expertise</small></span></div>
+              <div><Globe2 size={21} strokeWidth={1.4} /><span><strong>Beyond boundaries</strong><small>India & abroad</small></span></div>
+            </div>
+          </div>
+        </section>
+
+        <nav className={styles.chapters} aria-label="Timeline chapters">
+          <span>THE CHAPTERS</span>
+          <a href="#year-1990">1990–2000 <small>Foundations</small></a>
+          <a href="#year-2003">2003–2008 <small>Expansion</small></a>
+          <a href="#year-2010">2010–2017 <small>Diversification</small></a>
+          <ArrowDown size={17} aria-hidden="true" />
+        </nav>
+
+        <section id="journey" className={styles.journey} aria-labelledby="journey-title">
+          <div className={styles.sectionIntro}>
+            <div><p className={styles.eyebrow}>OUR JOURNEY</p><h2 id="journey-title">Milestones that shaped us.</h2></div>
+            <p>What began with a membership of the Delhi Stock Exchange grew into a world of investment solutions. Discover the milestones that shaped SMC.</p>
+          </div>
+          <HistoryTimeline className={styles.timeline}>
+            {MILESTONES.map((milestone, i) => (
+              <HistoryMilestone key={milestone.year} id={`year-${milestone.year}`} className={`${styles.milestone} ${milestone.year === "2008" ? styles.featured : ""}`}>
+                <div className={styles.yearLabel}><span>{milestone.year}</span><small>{i === 0 ? "THE BEGINNING" : i === 7 ? "A NEW CHAPTER" : `MILESTONE ${String(i + 1).padStart(2, "0")}`}</small></div>
+                <span className={styles.node} aria-hidden="true" />
+                <div className={styles.card}>
+                  <span className={styles.cardNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{TITLES[i]}</h3>
+                  <ul>{milestone.items.map((item) => {
+                    const [label, ...description] = item.split(" — ");
+                    return <li key={item}><span className={styles.itemMark} aria-hidden="true" /><p><strong>{label}</strong>{description.length > 0 && <span>{description.join(" — ")}</span>}</p></li>;
+                  })}</ul>
+                  {milestone.year === "2008" && <span className={styles.wealthNote}>THE WEALTH MANAGEMENT CHAPTER BEGINS</span>}
+                </div>
+              </HistoryMilestone>
+            ))}
+          </HistoryTimeline>
+          <div className={styles.continues}><span /><p>The journey continues</p><small>Building wealth. Enriching lives.</small></div>
+        </section>
+
+        <section className={styles.nextChapter}>
+          <div><p className={styles.eyebrow}>LOOKING AHEAD, TOGETHER</p><h2>Let’s build the<br />next chapter.</h2></div>
+          <div><p>Our story is built around the people we serve. Let’s talk about what comes next for you.</p><Link href="/contact-us">Start a conversation <ArrowUpRight size={19} /></Link></div>
+        </section>
+      </main>
       <SiteFooter />
     </div>
   );
