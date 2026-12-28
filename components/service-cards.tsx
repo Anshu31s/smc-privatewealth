@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { SERVICE_DETAILS, type ServiceIndexEntry } from "@/lib/services";
-import styles from "@/app/services/services.module.css";
 
 function DetailBody({ slug }: { slug: string }) {
   const detail = SERVICE_DETAILS.find((s) => s.slug === slug);
@@ -73,7 +72,7 @@ export function ServiceCards({ entries }: { entries: ServiceIndexEntry[] }) {
 
   return (
     <>
-      <div className={styles.serviceGrid}>
+      <div className="services-service-grid [display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:0_30px] max-[480px]:[grid-template-columns:1fr]">
         {entries.map((entry) =>
           entry.external ? (
             <a
@@ -81,12 +80,12 @@ export function ServiceCards({ entries }: { entries: ServiceIndexEntry[] }) {
               href={entry.href}
               target="_blank"
               rel="noreferrer"
-              className={`${styles.serviceCard} cursor-pointer text-left`}
+              className={`${"services-service-card [display:flex] [flex-direction:column] [border-top:1px_solid_#dfe5ea] [padding:23px_0] [transition:border-color_.2s] [&:hover]:[border-color:#082b4c] [&_h3]:[font-size:17px] [&_h3]:[font-weight:600] [&_h3]:[line-height:1.45] [&_h3]:[margin:8px_0] [&_p]:[color:#536171] [&_p]:[font-size:14px] [&_p]:[line-height:1.7] [&_p]:[margin-bottom:18px] [&:hover_.services-card-action_svg]:[transform:translate(2px,_-2px)]"} cursor-pointer text-left`}
             >
-              <span className={styles.cardCategory}>{entry.category}</span>
+              <span className="services-card-category [font-size:11px] [font-weight:500] [color:#64748b]">{entry.category}</span>
               <h3>{entry.title}</h3>
               <p>{entry.brief}</p>
-              <span className={styles.cardAction}>
+              <span className="services-card-action [display:flex] [align-items:center] [justify-content:space-between] [gap:15px] [font-size:12px] [font-weight:500] [margin-top:auto] [&_svg]:[color:#64748b] [&_svg]:[transition:transform_.2s]">
                 Visit specialist website
                 <ArrowUpRight size={17} aria-hidden="true" />
               </span>
@@ -97,13 +96,13 @@ export function ServiceCards({ entries }: { entries: ServiceIndexEntry[] }) {
               key={entry.title}
               type="button"
               onClick={() => setSelected(entry)}
-              className={`${styles.serviceCard} cursor-pointer text-left`}
+              className={`${"services-service-card [display:flex] [flex-direction:column] [border-top:1px_solid_#dfe5ea] [padding:23px_0] [transition:border-color_.2s] [&:hover]:[border-color:#082b4c] [&_h3]:[font-size:17px] [&_h3]:[font-weight:600] [&_h3]:[line-height:1.45] [&_h3]:[margin:8px_0] [&_p]:[color:#536171] [&_p]:[font-size:14px] [&_p]:[line-height:1.7] [&_p]:[margin-bottom:18px] [&:hover_.services-card-action_svg]:[transform:translate(2px,_-2px)]"} cursor-pointer text-left`}
               aria-haspopup="dialog"
             >
-              <span className={styles.cardCategory}>{entry.category}</span>
+              <span className="services-card-category [font-size:11px] [font-weight:500] [color:#64748b]">{entry.category}</span>
               <h3>{entry.title}</h3>
               <p>{entry.brief}</p>
-              <span className={styles.cardAction}>
+              <span className="services-card-action [display:flex] [align-items:center] [justify-content:space-between] [gap:15px] [font-size:12px] [font-weight:500] [margin-top:auto] [&_svg]:[color:#64748b] [&_svg]:[transition:transform_.2s]">
                 Explore service
                 <ArrowUpRight size={17} aria-hidden="true" />
               </span>
