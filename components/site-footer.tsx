@@ -81,6 +81,14 @@ const SOCIALS: FooterSocialLink[] = [
 ];
 
 const COLUMNS: FooterLinkColumn[] = [
+  { title: "Knowledge Hub", links: [
+    { label: "Glossary", href: "/knowledge-hub/glossary" },
+    { label: "Mutual Funds", href: "/knowledge-hub/mutual-funds" },
+    { label: "Bonds", href: "/knowledge-hub/bonds" },
+    { label: "Calculators", href: "/knowledge-hub/calculators" },
+    { label: "Newsletters", href: "/knowledge-hub/newsletters" },
+    { label: "Downloads", href: "/knowledge-hub/downloads" },
+  ] },
   {
     title: "Company",
     links: [
@@ -89,14 +97,6 @@ const COLUMNS: FooterLinkColumn[] = [
       { label: "Partner With Us", href: "/partner-us" },
       { label: "Media", href: "/media" },
       { label: "Contact Us", href: "/contact-us" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "Services", href: "/#services" },
-      { label: "Client Login", href: "/#client-login" },
     ],
   },
   {
@@ -113,9 +113,9 @@ const COLUMNS: FooterLinkColumn[] = [
       },
       {
         label: (
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex max-w-full items-start gap-2">
             <Mail aria-hidden className="size-4 shrink-0" />
-            contactus@smcwealth.com
+            <span className="min-w-0 [overflow-wrap:anywhere]">contactus@smcwealth.com</span>
           </span>
         ),
         href: "mailto:contactus@smcwealth.com",

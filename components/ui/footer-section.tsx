@@ -96,7 +96,7 @@ function LinkColumn({ column }: { column: FooterLinkColumn }) {
   const listId = `${id}-links`;
 
   return (
-    <div className="border-b border-border @md:border-b-0">
+    <div className="min-w-0 border-b border-border @md:border-b-0">
       {/* Narrow containers: the title is a disclosure button. */}
       <button
         type="button"

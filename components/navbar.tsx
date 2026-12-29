@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Briefcase, ChevronDown, IndianRupee, Mail, Phone, TrendingUp, X } from 'lucide-react';
 
@@ -45,6 +46,7 @@ const navItems: { label: string; href: string; menu?: string[]; menuBase?: strin
   { label: 'WHY US', href: '/why-us' },
   { label: 'PARTNER US', href: '/partner-us' },
   { label: 'MEDIA', href: '/media' },
+  { label: 'KNOWLEDGE HUB', href: '/knowledge-hub', menu: ['Glossary', 'Mutual Funds', 'Bonds', 'Calculators', 'Newsletters', 'Downloads'] },
   { label: 'CONTACT US', href: '/contact-us' },
 ];
 
@@ -86,14 +88,14 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white">
       <nav className="relative mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-1 py-2 sm:gap-6 sm:px-8 sm:py-3" aria-label="Main navigation">
-        <a href="/" className="flex min-w-0 shrink flex-col items-center gap-2 sm:w-80 sm:shrink-0" aria-label="SMC Private Wealth home">
-          <img src="/images/smc-private-wealth-logo-gold.png" alt="SMC Private Wealth" className="h-7 w-auto max-w-[11rem] object-contain object-left sm:h-10 sm:w-72 sm:max-w-none sm:object-center" />
+        <Link href="/" className="flex min-w-0 shrink flex-col items-center gap-2 sm:w-64 sm:shrink-0" aria-label="SMC Private Wealth home">
+          <img src="/images/smc-private-wealth-logo-gold.png" alt="SMC Private Wealth" className="h-7 w-auto max-w-[11rem] object-contain object-left sm:h-10 sm:w-60 sm:max-w-none sm:object-center" />
           {/* <span className="mr-6 self-end whitespace-nowrap text-right text-[8px] font-normal leading-tight tracking-tight text-[#082b4c]">A Wealth Management Vertical of SMC Global Securities Limited</span> */}
-        </a>
-        <div className="hidden items-center gap-1 lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2">
+        </Link>
+        <div className="hidden items-center gap-1 xl:absolute xl:left-1/2 xl:top-1/2 xl:flex xl:-translate-x-1/2 xl:-translate-y-1/2">
           {navItems.map((item) => (
             <div key={item.label} className="group relative">
-              <a href={item.href} className="inline-flex items-center gap-1.5 rounded-md px-3 py-3 text-[13px] font-medium tracking-wide text-slate-700 transition-colors hover:text-[#082b4c]">
+              <a href={item.href} className="inline-flex items-center gap-1.5 rounded-md px-2 py-3 text-[12px] font-medium tracking-wide text-slate-700 transition-colors hover:text-[#082b4c]">
                 {item.label}
                 {(item.menu || item.megaMenu) && <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>}
               </a>
@@ -109,13 +111,13 @@ export function Navbar() {
             </div>
           ))}
         </div>
-        <button type="button" onClick={() => setLoginOpen(true)} className="hidden shrink-0 items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-slate-400 hover:bg-slate-50 lg:inline-flex">Login <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-        <button type="button" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)} className="grid size-10 shrink-0 place-items-center rounded-full text-slate-800 transition-colors hover:bg-slate-100 hover:text-[#082b4c] lg:hidden"><span aria-hidden="true" className="relative block h-3 w-[18px]"><span className={`absolute left-0 top-0 h-[2px] rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'top-1/2 w-[18px] -translate-y-1/2 rotate-45' : 'w-[18px]'}`} /><span className={`absolute left-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'w-0 opacity-0' : 'w-2.5'}`} /><span className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'bottom-1/2 w-[18px] translate-y-1/2 -rotate-45' : 'w-[18px]'}`} /></span></button>
+        <button type="button" onClick={() => setLoginOpen(true)} className="hidden shrink-0 items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-slate-400 hover:bg-slate-50 xl:inline-flex">Login <svg aria-hidden="true" viewBox="0 0 16 16" className="size-3.5"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+        <button type="button" aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)} className="grid size-10 shrink-0 place-items-center rounded-full text-slate-800 transition-colors hover:bg-slate-100 hover:text-[#082b4c] xl:hidden"><span aria-hidden="true" className="relative block h-3 w-[18px]"><span className={`absolute left-0 top-0 h-[2px] rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'top-1/2 w-[18px] -translate-y-1/2 rotate-45' : 'w-[18px]'}`} /><span className={`absolute left-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'w-0 opacity-0' : 'w-2.5'}`} /><span className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-current transition-all duration-300 ${mobileOpen ? 'bottom-1/2 w-[18px] translate-y-1/2 -rotate-45' : 'w-[18px]'}`} /></span></button>
       </nav>
       {/* Mobile sidebar — slide-in drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <div key="mobile-sidebar" className="lg:hidden">
+          <div key="mobile-sidebar" className="xl:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
