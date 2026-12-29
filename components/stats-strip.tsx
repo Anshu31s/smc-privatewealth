@@ -57,24 +57,7 @@ export function StatsStrip() {
         <dl className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-slate-200">
           {stats.map((stat) => (
             <div key={stat.label} className="flex items-center justify-center gap-3 px-1 sm:gap-5 lg:px-8">
-              {/* Icon badge with partial accent ring (gap at top-left, like the reference) */}
-              <span className="relative grid size-16 shrink-0 place-items-center sm:size-20 lg:size-24">
-                <svg className="absolute inset-0 size-full -rotate-90" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                  <circle cx="50" cy="50" r="46" fill="#f4f4f5" stroke="#e5e7eb" strokeWidth="2.5" />
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="46"
-                    fill="none"
-                    stroke="#8a6b28"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeDasharray={visible ? '252 289' : '0 289'}
-                    style={{ transition: 'stroke-dasharray 1.4s cubic-bezier(0.22, 1, 0.36, 1)' }}
-                  />
-                </svg>
-                <span className="relative text-[#082b4c] [&>svg]:size-6 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:stroke-[1.5] sm:[&>svg]:size-7 lg:[&>svg]:size-8">{stat.icon}</span>
-              </span>
+              <span className="grid size-8 shrink-0 place-items-center text-[#082b4c] [&>svg]:size-6 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:stroke-[1.5] sm:[&>svg]:size-7 lg:[&>svg]:size-8">{stat.icon}</span>
               <div className="flex min-w-0 flex-col items-start text-left">
                 <dd className="order-1 text-[22px] font-bold tabular-nums leading-none tracking-tight text-[#0b2239] sm:text-3xl lg:text-4xl"><CountUp value={stat.value} format={stat.format} start={visible} /></dd>
                 <dt className="order-2 mt-2 text-[10px] font-semibold uppercase leading-[1.5] tracking-[0.12em] text-slate-500 sm:text-[11px]">{stat.label}</dt>
